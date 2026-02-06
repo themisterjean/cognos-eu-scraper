@@ -1,0 +1,216 @@
+{
+  "FR": {
+    "priority_1": [
+      "CTO", "Chief Technology Officer",
+      "CIO", "Chief Information Officer",
+      "CDO", "Chief Data Officer", "Chief Digital Officer",
+      "DSI", "Directeur des Systèmes d'Information",
+      "Directeur Digital", "Directeur Data",
+      "DG", "Directeur Général", "PDG"
+    ],
+    "priority_2": [
+      "Directeur Informatique", "Directeur IT",
+      "Directeur Business Intelligence", "Directeur BI",
+      "Directeur Technique", "Directeur du Décisionnel",
+      "Directeur de la Transformation Digitale",
+      "Head of IT", "Head of Technology", "Head of BI"
+    ],
+    "priority_3": [
+      "Responsable IT", "Responsable Informatique",
+      "Responsable BI", "Responsable Business Intelligence",
+      "Responsable Décisionnel", "Responsable Data",
+      "Chef du Service Informatique"
+    ]
+  },
+  "DE": {
+    "priority_1": [
+      "CTO", "CIO", "CDO", "Chief Digital Officer",
+      "IT-Direktor", "Geschäftsführer IT", "Vorstand IT"
+    ],
+    "priority_2": [
+      "IT-Leiter", "Leiter IT",
+      "Leiter Business Intelligence", "BI-Leiter",
+      "Leiter Datenmanagement", "Digitalisierungsbeauftragter",
+      "Leiter Informationstechnologie"
+    ],
+    "priority_3": [
+      "Abteilungsleiter IT", "Bereichsleiter IT"
+    ]
+  },
+  "UK": {
+    "priority_1": [
+      "CTO", "Chief Technology Officer",
+      "CIO", "Chief Information Officer",
+      "CDO", "Chief Data Officer", "Chief Digital Officer",
+      "Managing Director", "Chief Executive"
+    ],
+    "priority_2": [
+      "Head of IT", "Head of Technology",
+      "Head of Business Intelligence", "Head of BI",
+      "Head of Data", "Head of Digital",
+      "IT Director", "Technology Director", "Digital Director"
+    ],
+    "priority_3": [
+      "IT Manager", "Technology Manager",
+      "BI Manager", "Business Intelligence Manager",
+      "Data Manager", "Analytics Manager"
+    ]
+  },
+  "ES": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "Director General",
+      "Director de Tecnología", "Director TI", "Director de Sistemas"
+    ],
+    "priority_2": [
+      "Director de Business Intelligence", "Director de Datos",
+      "Responsable de Sistemas"
+    ],
+    "priority_3": [
+      "Responsable BI", "Jefe de IT",
+      "Responsable de Inteligencia de Negocio"
+    ]
+  },
+  "IT": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "Direttore Generale", "Amministratore Delegato",
+      "Direttore IT", "Direttore Sistemi Informativi"
+    ],
+    "priority_2": [
+      "Responsabile IT", "Responsabile Sistemi Informativi",
+      "Direttore Business Intelligence"
+    ],
+    "priority_3": [
+      "Responsabile BI", "Responsabile Dati"
+    ]
+  },
+  "NL": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "Directeur", "Managing Director", "Algemeen Directeur",
+      "Directeur ICT"
+    ],
+    "priority_2": [
+      "IT Manager", "ICT Manager", "Hoofd IT",
+      "Manager Business Intelligence"
+    ],
+    "priority_3": [
+      "Hoofd BI"
+    ]
+  },
+  "BE": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "DSI", "Directeur des Systèmes d'Information",
+      "Directeur IT", "Directeur Digital",
+      "Directeur ICT", "ICT Manager"
+    ],
+    "priority_2": [
+      "Directeur BI", "Responsable IT",
+      "Hoofd IT", "Manager Business Intelligence"
+    ],
+    "priority_3": [
+      "Responsable BI", "Hoofd BI"
+    ]
+  },
+  "CH": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "DSI", "Directeur IT", "Directeur Digital",
+      "IT-Direktor", "IT-Leiter", "Direttore IT"
+    ],
+    "priority_2": [
+      "Directeur BI", "Leiter IT", "Responsabile IT"
+    ],
+    "priority_3": [
+      "Responsable BI", "BI-Leiter", "Responsabile BI"
+    ]
+  },
+  "AT": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "IT-Direktor", "Geschäftsführer IT"
+    ],
+    "priority_2": [
+      "IT-Leiter", "Leiter IT", "BI-Leiter"
+    ],
+    "priority_3": [
+      "Abteilungsleiter IT"
+    ]
+  },
+  "SE": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "IT-chef", "IT-direktör",
+      "Teknikchef", "Digitaliseringschef"
+    ],
+    "priority_2": [
+      "Avdelningschef IT", "Chef Business Intelligence",
+      "BI-chef", "Datachef", "IT-ansvarig"
+    ],
+    "priority_3": [
+      "IT-manager", "BI-manager", "Systemansvarig"
+    ]
+  },
+  "NO": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "IT-sjef", "IT-direktør",
+      "Teknologisjef", "Digitaliseringssjef"
+    ],
+    "priority_2": [
+      "Avdelingsleder IT", "BI-sjef",
+      "Leder Business Intelligence", "Datasjef", "IT-ansvarlig"
+    ],
+    "priority_3": [
+      "IT-leder", "BI-leder", "Systemansvarlig"
+    ]
+  },
+  "DK": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "IT-chef", "IT-direktør",
+      "Teknologichef", "Digitaliseringschef"
+    ],
+    "priority_2": [
+      "Afdelingschef IT", "BI-chef",
+      "Chef for Business Intelligence", "Datachef", "IT-ansvarlig"
+    ],
+    "priority_3": [
+      "IT-manager", "BI-manager", "Systemansvarlig"
+    ]
+  },
+  "FI": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "IT-johtaja", "Tietohallintojohtaja",
+      "Teknologiajohtaja", "Digitalisaatiojohtaja",
+      "IT-chef", "IT-direktör"
+    ],
+    "priority_2": [
+      "IT-päällikkö", "BI-johtaja",
+      "Tietojohtaja", "Liiketoimintatiedon johtaja"
+    ],
+    "priority_3": [
+      "IT-vastaava", "BI-päällikkö"
+    ]
+  },
+  "PL": {
+    "priority_1": [
+      "CTO", "CIO", "CDO",
+      "Dyrektor IT", "Dyrektor ds. IT",
+      "Dyrektor Technologii", "Dyrektor ds. Technologii",
+      "Dyrektor Cyfryzacji"
+    ],
+    "priority_2": [
+      "Kierownik IT", "Kierownik Działu IT",
+      "Dyrektor BI", "Kierownik Business Intelligence",
+      "Dyrektor ds. Danych"
+    ],
+    "priority_3": [
+      "Manager IT", "Menedżer IT",
+      "Kierownik Systemów", "Manager BI"
+    ]
+  }
+}

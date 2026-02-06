@@ -1,0 +1,30 @@
+{
+  "founded_before": 2005,
+  "min_employees": 200,
+  "revenue_min": 50000000,
+  "target_countries": [
+    "FR",
+    "DE",
+    "UK",
+    "ES",
+    "IT",
+    "NL",
+    "BE",
+    "CH",
+    "AT",
+    "SE",
+    "NO",
+    "DK",
+    "FI",
+    "PL"
+  ],
+  "high_cognos_industries": [
+    "Banking",
+    "Financial Services",
+    "Insurance",
+    "Telecommunications",
+    "Utilities",
+    "Manufacturing",
+    "Healthcare"
+  ]
+}

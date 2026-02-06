@@ -1,0 +1,100 @@
+name: Cognos EU Lead Scraper
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: 'Mode test (limite à 10 résultats)'
+        required: false
+        default: 'false'
+      target_country:
+        description: 'Pays cible (FR, DE, UK, etc.) - vide = tous'
+        required: false
+        default: ''
+
+jobs:
+  scrape-and-sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run scraper
+        id: scraper
+        env:
+          OPENCORPORATES_API_KEY: ${{ secrets.OPENCORPORATES_API_KEY }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+          HUNTER_API_KEY: ${{ secrets.HUNTER_API_KEY }}
+          MAKE_WEBHOOK_DECISION_MAKERS: ${{ secrets.MAKE_WEBHOOK_DECISION_MAKERS }}
+          ENRICH_DECISION_MAKERS: 'true'
+          TEST_MODE: ${{ github.event.inputs.test_mode || 'false' }}
+          TARGET_COUNTRY: ${{ github.event.inputs.target_country || '' }}
+        run: |
+          echo "🔄 Démarrage du scraping..."
+          python -m src.scraper 2>&1 | tee scraper.log
+          echo "✅ Scraping terminé"
+
+      - name: Check for new leads
+        id: verify_diff
+        run: |
+          if [[ -n $(git status --porcelain leads.csv) ]]; then
+            echo "changes=true" >> $GITHUB_OUTPUT
+            NEW_LINES=$(git diff leads.csv 2>/dev/null | grep "^+" | grep -v "^+++" | wc -l || echo "0")
+            echo "new_leads=$NEW_LINES" >> $GITHUB_OUTPUT
+            echo "📊 Nouveaux leads trouvés: $NEW_LINES"
+          else
+            echo "changes=false" >> $GITHUB_OUTPUT
+            echo "new_leads=0" >> $GITHUB_OUTPUT
+            echo "ℹ️ Aucun nouveau lead"
+          fi
+
+      - name: Commit changes
+        if: steps.verify_diff.outputs.changes == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add leads.csv
+          if [[ -f decision_makers.csv ]]; then
+            git add decision_makers.csv
+          fi
+          git commit -m "🤖 Add ${{ steps.verify_diff.outputs.new_leads }} new leads - $(date +'%Y-%m-%d %H:%M UTC')"
+          git push
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: scraper-logs-${{ github.run_number }}
+          path: scraper.log
+          retention-days: 30
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### 📊 Résumé d'exécution" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Nouveaux leads**: ${{ steps.verify_diff.outputs.new_leads }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Mode test**: ${{ github.event.inputs.test_mode || 'false' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Pays ciblé**: ${{ github.event.inputs.target_country || 'Tous' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Date**: $(date +'%Y-%m-%d %H:%M UTC')" >> $GITHUB_STEP_SUMMARY
